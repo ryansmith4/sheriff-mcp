@@ -4,12 +4,12 @@ plugins {
     java
     application
     jacoco
-    id("com.diffplug.spotless") version "8.4.0"
-    id("org.jreleaser") version "1.23.0"
-    id("com.google.cloud.tools.jib") version "3.5.3"
-    id("pl.allegro.tech.build.axion-release") version "1.21.1"
-    id("org.cyclonedx.bom") version "3.2.3"
-    id("com.github.jk1.dependency-license-report") version "3.1.2"
+    id("com.diffplug.spotless") version "8.8.0"
+    id("org.jreleaser") version "1.25.0"
+    id("com.google.cloud.tools.jib") version "3.5.4"
+    id("pl.allegro.tech.build.axion-release") version "1.21.2"
+    id("org.cyclonedx.bom") version "3.3.0"
+    id("com.github.jk1.dependency-license-report") version "3.1.4"
 }
 
 // Force JGit 6.x for JReleaser compatibility — JReleaser 1.23.0 uses
@@ -18,7 +18,7 @@ plugins {
 buildscript {
     configurations.classpath {
         resolutionStrategy {
-            force("org.eclipse.jgit:org.eclipse.jgit:7.6.0.202603022253-r")
+            force("org.eclipse.jgit:org.eclipse.jgit:7.7.0.202606012155-r")
         }
     }
 }
@@ -38,7 +38,7 @@ repositories {
 
 dependencies {
     // Force Jackson 2.21.2+ to fix CVE in jackson-core async parser (DoS via number length bypass)
-    implementation(platform("com.fasterxml.jackson:jackson-bom:2.21.2"))
+    implementation(platform("com.fasterxml.jackson:jackson-bom:2.22.1"))
 
     // MCP Server (transitively provides jackson-databind)
     implementation("io.modelcontextprotocol.sdk:mcp-core:1.1.1")
@@ -52,7 +52,7 @@ dependencies {
     annotationProcessor("info.picocli:picocli-codegen:4.7.7")
 
     // Logging (slf4j-api provided transitively by logback and MCP SDK)
-    implementation("ch.qos.logback:logback-classic:1.5.32")
+    implementation("ch.qos.logback:logback-classic:1.5.38")
 
     // Testing
     testImplementation("org.junit.jupiter:junit-jupiter:6.0.3")
